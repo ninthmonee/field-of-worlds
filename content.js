@@ -22,7 +22,7 @@
    ========================================================================== */
 
 window.SITE_BASE = {
-  name: "田野",
+  name: "CARLOS",
   intro: "曾经是程序员，现在在想清楚 AI 时代里人该做什么。这里放我做过的东西、想明白的事，和路上拍下的片段。",
   about: `
 我写了很多年代码。后来发现，真正让我兴奋的不是某个框架，而是把零散的经验整理成别人也能用的东西。
@@ -42,7 +42,6 @@ window.SITE_BASE = {
 window.STYLE_SITE = {
   // 麦田
   field: {
-    latin: "Tian Ye",
     tagline: ["在一块自己的地里，", "种代码，写文字，拍影像。"],
   },
   // 线路图
@@ -213,7 +212,7 @@ const hits = await mind.recall({
   {
     slug: "field-site",
     type: "project",
-    title: "田野：这个网站本身",
+    title: "CARLOS：这个网站本身",
     date: "2026-11-26",
     summary:
       "零依赖、纯静态的个人站。一个文件管理全部内容，首屏是一片会随鼠标起风的田。",

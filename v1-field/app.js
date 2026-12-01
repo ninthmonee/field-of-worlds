@@ -424,7 +424,7 @@
         <canvas class="field" aria-hidden="true"></canvas>
         <div class="hero-inner">
           <div>
-            <h1 class="hero-name">${esc(SITE.name || "田野")}<span class="latin">${esc(SITE.latin || "")}</span></h1>
+            <h1 class="hero-name">${esc(SITE.name || "CARLOS")}<span class="latin">${esc(SITE.latin || "")}</span></h1>
             <p class="hero-line">${(SITE.tagline || []).map((l) => `<span>${esc(l)}</span>`).join("")}</p>
             <p class="hero-intro">${esc(SITE.intro || "")}</p>
             <div class="hero-actions">
@@ -477,7 +477,7 @@
       p.addEventListener("focus", g);
     });
     mountCollection($(".collection", main), { showTypes: true });
-    document.title = `${SITE.name || "田野"}：项目、文章、视频与博客`;
+    document.title = `${SITE.name || "CARLOS"}：项目、文章、视频与博客`;
   }
 
   function viewList(type, tag) {
@@ -494,7 +494,7 @@
         <div class="collection"></div>
       </div>`;
     mountCollection($(".collection", main), { type: type || "all", tag, showTypes: !type });
-    document.title = `${meta ? meta.name : "#" + tag} · ${SITE.name || "田野"}`;
+    document.title = `${meta ? meta.name : "#" + tag} · ${SITE.name || "CARLOS"}`;
   }
 
   function videoEmbed(url) {
@@ -613,7 +613,7 @@
       catch (e) { toast("复制失败，请手动复制地址栏"); }
     });
     progressOn = x.type === "article" || x.type === "blog" || x.type === "project";
-    document.title = `${x.title} · ${SITE.name || "田野"}`;
+    document.title = `${x.title} · ${SITE.name || "CARLOS"}`;
   }
 
   function viewAbout() {
@@ -631,12 +631,12 @@
           </div>
         </section>
       </div>`;
-    document.title = `关于 · ${SITE.name || "田野"}`;
+    document.title = `关于 · ${SITE.name || "CARLOS"}`;
   }
 
   function viewMissing() {
     main.innerHTML = `<div class="wrap"><div class="empty" style="padding:120px 0"><h1 class="page-title" style="margin-bottom:16px">这块地还空着</h1><p>找不到这个页面，可能链接写错了，或者内容已经移走。</p><a class="btn btn-solid" href="#/">回到首页</a></div></div>`;
-    document.title = `找不到页面 · ${SITE.name || "田野"}`;
+    document.title = `找不到页面 · ${SITE.name || "CARLOS"}`;
   }
 
   /* ==========================================================================
@@ -791,7 +791,7 @@
   }
   addEventListener("scroll", onScroll, { passive: true });
 
-  $(".brand-name").textContent = SITE.name || "田野";
+  $(".brand-name").textContent = SITE.name || "CARLOS";
   $(".foot-inner").innerHTML = `
     <span>© ${new Date().getFullYear()} ${esc(SITE.name || "")}，在自己的田里慢慢种。</span>
     <nav aria-label="页脚">
