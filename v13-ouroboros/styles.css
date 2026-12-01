@@ -1,0 +1,57 @@
+/* ==========================================================================
+   衔尾蛇 · 样式
+   炼金术手稿：做旧的羊皮纸、墨褐、朱砂、铜绿与金
+   ========================================================================== */
+:root {
+  --bg: #D9CCAE; --bg-2: #CFC09E; --panel: rgba(232,222,196,.8); --panel-solid: #E6DBC0;
+  --ink: #2A1E14; --text: #3F3022; --muted: #6E5B45; --faint: #9A8569;
+  --line: rgba(42,30,20,.16); --line-2: rgba(42,30,20,.3);
+  --accent: #A3271B; --accent-ink: #F3EAD3;
+  --t1: #A3271B; --t2: #3E7B63; --t3: #B8862B; --t4: #4B5D8A;
+  --display: "Noto Serif SC", "Songti SC", serif; --display-w: 900; --display-ls: .04em;
+  --r: 3px; --r-lg: 4px;
+  --bar-scrolled: rgba(217,204,174,.9);
+  --shadow: 0 2px 0 rgba(42,30,20,.25);
+  color-scheme: light;
+}
+body {
+  background-color: var(--bg);
+  background-image: radial-gradient(120% 90% at 50% 40%, transparent 55%, rgba(90,60,30,.25) 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .2 0 0 0 0 .1 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-attachment: fixed;
+}
+.sky { display: none; }
+.brand-mark { color: var(--t2); }
+.card a, .feature, .d-main { background: var(--panel); border: 1px solid var(--line-2); box-shadow: inset 0 0 0 4px var(--panel), inset 0 0 0 5px var(--line); }
+.card a:hover { box-shadow: inset 0 0 0 4px var(--panel), inset 0 0 0 5px var(--c), 0 10px 30px -18px rgba(42,30,20,.6); }
+.btn-solid { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.btn-solid:hover { background: var(--ink); border-color: var(--ink); }
+.section-head h2::first-letter, .page-head h1::first-letter { color: var(--accent); }
+
+/* 首屏 */
+.hero-inner { pointer-events: none; }
+.hero-title { font-size: clamp(2.8rem, 5.6vw, 5rem); max-width: 7em; line-height: 1.15; }
+.hero-hint { left: var(--gut); right: auto; transform: none; width: auto; max-width: 32em; text-align: left; bottom: 28px; font-family: var(--display); font-weight: 700; font-size: 1rem; color: var(--ink); }
+.ou-cap { position: absolute; z-index: 3; right: var(--gut); top: 28px; text-align: right; font-size: .75rem; color: var(--muted); }
+.ou-cap b { display: block; font: 500 1rem/1.6 "JetBrains Mono", monospace; color: var(--accent); font-variant-numeric: tabular-nums; }
+
+/* 左下角蛇形进度环 */
+.ou-ring { position: fixed; z-index: 40; left: 16px; top: 50%; margin-top: -28px; width: 56px; height: 56px; pointer-events: none; }
+.ou-ring svg { width: 100%; height: 100%; overflow: visible; }
+.ou-track { fill: none; stroke: var(--line); stroke-width: 6; }
+.ou-body { fill: none; stroke: var(--t2); stroke-width: 6; stroke-linecap: round; transform: rotate(-90deg); transform-origin: 30px 30px; transition: stroke-dasharray .2s; }
+.ou-head { fill: var(--accent); stroke: var(--ink); stroke-width: 1; }
+.ou-ring.bite { animation: ou-bite .5s ease-in-out 2; }
+@keyframes ou-bite { 50% { transform: scale(1.18) rotate(8deg); } }
+
+/* 详情页底部 */
+.ou-loop { display: block; margin: 48px 0 0; padding: 22px 24px; border: 1px solid var(--line-2); border-left: 4px solid var(--accent); background: var(--panel); color: var(--ink); }
+.ou-loop span { display: block; font-size: .875rem; color: var(--muted); }
+.ou-loop b { font: 700 1.25rem/1.5 var(--display); }
+.ou-loop:hover b { color: var(--accent); }
+
+@media (max-width: 760px) {
+  .hero-inner { padding-top: 52vh; }
+  .ou-cap { top: 12px; }
+  .ou-ring { display: none; }
+}

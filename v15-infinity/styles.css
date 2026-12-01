@@ -1,0 +1,53 @@
+/* ==========================================================================
+   无限符号 · 样式
+   黑板：墨绿的板面、粉笔白、几支彩色粉笔、手写的标题
+   ========================================================================== */
+:root {
+  --bg: #1E2B26; --bg-2: #24332D; --panel: rgba(241,239,230,.045); --panel-solid: #22302A;
+  --ink: #F1EFE6; --text: #C9CFC8; --muted: #8E9A93; --faint: #63706A;
+  --line: rgba(241,239,230,.13); --line-2: rgba(241,239,230,.26);
+  --accent: #F2E394; --accent-ink: #1E2B26;
+  --t1: #F2E394; --t2: #9ED3F2; --t3: #F2A7B5; --t4: #B9E3A8;
+  --display: "Long Cang", "Noto Serif SC", cursive; --display-w: 400; --display-ls: .02em;
+  --r: 6px; --r-lg: 10px;
+  --bar-scrolled: rgba(30,43,38,.9);
+  --shadow: 0 20px 40px -24px rgba(0,0,0,.6);
+  color-scheme: dark;
+}
+body {
+  background-color: var(--bg);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.7' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .9 0 0 0 0 .95 0 0 0 0 .9 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-attachment: fixed;
+}
+.sky { display: none; }
+.brand-mark { color: var(--accent); }
+.card a, .feature, .d-main { background: var(--panel); border: 1.5px dashed var(--line-2); }
+.card a:hover { border-color: var(--c); border-style: solid; }
+.btn-solid { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.btn-solid:hover { background: var(--ink); border-color: var(--ink); }
+.chip { border-style: dashed; }
+
+/* 首屏 */
+.hero-fx .inf-live { z-index: 1; }
+.hero-inner { pointer-events: none; }
+.hero-title { font-size: clamp(3.4rem, 7vw, 6.4rem); max-width: 7em; line-height: 1.05; }
+.hero-hint { left: var(--gut); right: auto; transform: none; width: auto; max-width: 32em; text-align: left; bottom: 28px; font-family: var(--display); font-size: 1.375rem; color: var(--accent); }
+.inf-tip { position: absolute; z-index: 6; max-width: 260px; padding: 6px 12px; border: 1.5px solid var(--c); border-radius: 6px; background: rgba(30,43,38,.92); color: var(--ink); font-size: .875rem; line-height: 1.5; pointer-events: none; }
+
+/* 希尔伯特旅馆 */
+.card a, .row { position: relative; }
+.inf-room { position: absolute; right: 12px; top: 10px; z-index: 4; padding: 2px 10px; border: 1.5px solid var(--line-2); border-radius: 12px; font: 1rem/1.4 var(--display); color: var(--accent); background: rgba(30,43,38,.85); pointer-events: none; }
+.row .inf-room { top: 50%; transform: translateY(-50%); }
+.inf-room.moved { animation: inf-move .7s cubic-bezier(.2,.7,.2,1); }
+@keyframes inf-move { 0% { transform: translateX(-30px); opacity: 0; } 100% { transform: none; opacity: 1; } }
+.inf-hotel { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 0 0 28px; padding: 16px 20px; border: 1.5px dashed var(--line-2); border-radius: var(--r-lg); }
+.inf-hotel div { flex: 1 1 260px; }
+.inf-hotel b { display: block; font: 1.6rem/1.2 var(--display); color: var(--ink); }
+.inf-hotel span { font-size: .875rem; color: var(--muted); }
+.inf-hotel button { height: 38px; padding: 0 16px; border: 1.5px solid var(--accent); border-radius: 19px; color: var(--accent); font-size: .875rem; }
+.inf-hotel button:hover { background: var(--accent); color: var(--accent-ink); }
+.inf-hotel output { flex: 1 1 100%; font-size: .875rem; color: var(--text); min-height: 1.4em; }
+
+@media (max-width: 760px) {
+  .hero-inner { padding-top: 52vh; }
+}

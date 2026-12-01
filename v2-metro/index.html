@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>线路图</title>
+  <meta name="description" content="项目、文章、视频与博客，画成一张线路图。" />
+  <meta name="theme-color" content="#F1F3F6" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%23E5432D' stroke-width='6'/%3E%3Crect x='2' y='13' width='28' height='6' fill='%2310182B'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    try {
+      var t = localStorage.getItem("metro-theme");
+      if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "night" : "day";
+      document.documentElement.dataset.theme = t;
+    } catch (e) { document.documentElement.dataset.theme = "day"; }
+  </script>
+  <script>
+    /* 风格切换转场：到达时先用目标风格的底色盖住，switcher.js 再把它收回 */
+    try { var swa = JSON.parse(sessionStorage.getItem("sw-arrive") || "null"); if (swa && Date.now() - swa.t < 8000 && /^#[0-9A-Fa-f]{6}$/.test(swa.bg)) { document.documentElement.classList.add("sw-arriving"); var sws = document.createElement("style"); sws.id = "sw-pre"; sws.textContent = "html.sw-arriving::after{content:'';position:fixed;inset:0;z-index:2147483646;background:" + swa.bg + "}"; document.head.appendChild(sws); } } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+
+  <header class="sign">
+    <a class="logo" href="#/" aria-label="回到首页">
+      <svg class="roundel" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11"/><rect x="2" y="13" width="28" height="6"/></svg>
+      <span class="logo-name"></span>
+    </a>
+    <nav class="sign-nav" aria-label="线路">
+      <a href="#/projects" data-nav="projects" data-type="project"><b>1</b>项目</a>
+      <a href="#/articles" data-nav="articles" data-type="article"><b>2</b>文章</a>
+      <a href="#/videos" data-nav="videos" data-type="video"><b>3</b>视频</a>
+      <a href="#/blog" data-nav="blog" data-type="blog"><b>4</b>博客</a>
+      <a href="#/about" data-nav="about" class="plain">关于</a>
+    </nav>
+    <div class="sign-tools">
+      <button class="search-trigger" type="button" aria-label="搜索全站">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4 4"/></svg>
+        <span class="search-hint">搜索站点</span>
+        <kbd>/</kbd>
+      </button>
+      <button class="theme-toggle" type="button" aria-label="切换白天与夜间">
+        <span aria-hidden="true"></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1"></main>
+
+  <footer class="foot"><div class="foot-inner"></div></footer>
+
+  <div class="palette" role="dialog" aria-modal="true" aria-label="搜索" hidden>
+    <div class="palette-scrim" data-close></div>
+    <div class="palette-box">
+      <label class="palette-field">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4 4"/></svg>
+        <input type="search" placeholder="搜索站名、标签或正文…" autocomplete="off" spellcheck="false" aria-controls="palette-results" />
+        <kbd>Esc</kbd>
+      </label>
+      <ul class="palette-results" id="palette-results" role="listbox"></ul>
+      <p class="palette-foot">↑ ↓ 选择 &nbsp; 回车打开 &nbsp; Esc 关闭</p>
+    </div>
+  </div>
+
+  <div class="toast" role="status" aria-live="polite"></div>
+
+  <script src="../content.js"></script>
+  <script src="content.js"></script>
+  <script src="app.js"></script>
+  <script src="../shared/fxkit.js"></script>
+  <script src="deep.js"></script>
+  <script src="../shared/switcher.js"></script>
+</body>
+</html>

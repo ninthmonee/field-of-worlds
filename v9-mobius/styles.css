@@ -1,0 +1,57 @@
+/* ==========================================================================
+   莫比乌斯环 · 样式
+   冷灰的纸、极粗的黑体、群青与信号红：像一张印刷样张
+   ========================================================================== */
+:root {
+  --bg: #D9DCE3; --bg-2: #CDD1DA; --panel: rgba(246,246,242,.82); --panel-solid: #F6F6F2;
+  --ink: #0E1116; --text: #2A2F38; --muted: #5D6470; --faint: #8C93A0;
+  --line: rgba(14,17,22,.12); --line-2: rgba(14,17,22,.24);
+  --accent: #1F2BD8; --accent-ink: #fff;
+  --t1: #1F2BD8; --t2: #0E1116; --t3: #E5322D; --t4: #0A8F6A;
+  --display: "Noto Sans SC", "PingFang SC", sans-serif; --display-w: 900; --display-ls: -.02em;
+  --r: 4px; --r-lg: 6px;
+  --bar-scrolled: rgba(217,220,227,.86);
+  --shadow: 0 2px 0 #0E1116;
+  color-scheme: light;
+}
+.sky { display: none; }
+.brand-mark { color: var(--accent); }
+.card a, .feature, .d-main { background: var(--panel-solid); border: 1.5px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); }
+.card a:hover { box-shadow: 6px 6px 0 var(--c); }
+.btn-solid { background: var(--ink); border-color: var(--ink); color: #F6F6F2; }
+.btn-solid:hover { background: var(--accent); border-color: var(--accent); }
+
+/* 卡片右上角：纸带折过去的一角 */
+.card a { position: relative; overflow: hidden; }
+.mb-edge { position: absolute; right: -1px; top: -1px; width: 34px; height: 34px; background: linear-gradient(225deg, var(--bg) 50%, var(--c) 50%); transition: width .4s var(--ease), height .4s var(--ease); pointer-events: none; z-index: 3; }
+.card a:hover .mb-edge { width: 56px; height: 56px; }
+
+/* 首屏 */
+.hero-fx .mb-gl { cursor: grab; touch-action: pan-y; }
+.hero-fx .mb-gl.dragging { cursor: grabbing; }
+.hero-fx .mb-over { pointer-events: none; }
+.hero-inner { pointer-events: none; }
+.hero-title { font-size: clamp(2.6rem, 5.4vw, 5rem); max-width: 7.5em; line-height: 1.08; }
+.hero-hint { left: var(--gut); right: auto; transform: none; width: auto; max-width: 30em; text-align: left; bottom: 28px; padding: 8px 12px; background: var(--ink); color: #F6F6F2; font-size: .875rem; }
+.mb-read { position: absolute; z-index: 3; right: var(--gut); top: 28px; text-align: right; font-size: .8125rem; color: var(--muted); }
+.mb-read span { display: block; }
+.mb-read b { display: block; font: 900 2.25rem/1.1 var(--display); color: var(--ink); font-variant-numeric: tabular-nums; }
+.mb-read em { display: block; font-style: normal; color: #E5322D; }
+
+/* 首页底部：接着走 */
+.mb-loop { margin-top: 80px; margin-bottom: 40px; text-align: center; }
+.mb-loop h2 { margin: 28px 0 8px; font: 900 clamp(2rem, 4vw, 3rem)/1.1 var(--display); color: var(--ink); }
+.mb-loop p { margin: 0 auto 24px; max-width: 28em; color: var(--muted); }
+.mb-loop-band { overflow: hidden; height: 44px; border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); background: #F6F6F2; transform: perspective(600px) rotateX(18deg); }
+.mb-loop-band span { display: inline-block; white-space: nowrap; line-height: 40px; font: 900 1.1rem/40px var(--display); color: var(--ink); animation: mb-band 30s linear infinite; padding-left: 100%; }
+@keyframes mb-band { to { transform: translateX(-100%); } }
+
+/* 翻面转场 */
+html.mb-flipping main, html.mb-flipping .bar, html.mb-flipping .foot { transition: transform .65s cubic-bezier(.6,0,.4,1), opacity .65s; transform: perspective(1400px) rotateX(90deg); opacity: .2; transform-origin: 50% 50vh; }
+html.mb-flipping.mb-flipped main, html.mb-flipping.mb-flipped .bar, html.mb-flipping.mb-flipped .foot { transform: none; opacity: 1; }
+
+@media (max-width: 760px) {
+  .hero-inner { padding-top: 54vh; }
+  .mb-read { bottom: auto; top: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .mb-loop-band span { animation: none; padding-left: 0; } }

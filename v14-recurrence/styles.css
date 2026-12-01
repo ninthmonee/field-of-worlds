@@ -1,0 +1,44 @@
+/* ==========================================================================
+   永恒轮回 · 样式
+   正午的天光：浅灰蓝的天、细瘦的宋体、日晷的金与影子的紫
+   ========================================================================== */
+:root {
+  --bg: #E9EEF2; --bg-2: #DDE4EA; --panel: rgba(255,255,255,.7); --panel-solid: #F7F8FA;
+  --ink: #14161B; --text: #33373F; --muted: #6A707B; --faint: #9AA1AB;
+  --line: rgba(20,22,27,.11); --line-2: rgba(20,22,27,.22);
+  --accent: #5B4BC4; --accent-ink: #fff;
+  --t1: #C77D0A; --t2: #5B4BC4; --t3: #2E8B8B; --t4: #B5476B;
+  --display: "Noto Serif SC", "Songti SC", serif; --display-w: 300; --display-ls: .02em;
+  --r: 14px; --r-lg: 22px;
+  --bar-scrolled: rgba(233,238,242,.85);
+  --shadow: 0 30px 60px -32px rgba(40,36,80,.4);
+  color-scheme: light;
+}
+body { background: radial-gradient(90% 70% at 68% 30%, #F6F8FA 0%, var(--bg) 60%) fixed; }
+.sky { display: none; }
+.brand-mark { color: var(--accent); }
+.card a, .feature, .d-main { background: var(--panel); border: 1px solid var(--line); }
+.btn-solid { background: var(--ink); border-color: var(--ink); color: #fff; }
+.btn-solid:hover { background: var(--accent); border-color: var(--accent); }
+
+/* 首屏 */
+.hero-inner { pointer-events: none; }
+.hero-title { font-size: clamp(2.8rem, 5.8vw, 5.2rem); max-width: 7.5em; line-height: 1.2; }
+.hero-hint { left: var(--gut); right: auto; transform: none; width: auto; max-width: 32em; text-align: left; bottom: 28px; font-family: var(--display); font-weight: 500; font-size: 1rem; color: var(--ink); }
+.rc-ask { position: absolute; z-index: 3; right: var(--gut); top: 24px; width: 300px; padding: 14px 16px; border: 1px solid var(--line-2); border-radius: 14px; background: var(--panel); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); font-size: .875rem; }
+.rc-ask p { margin: 0 0 10px; font-family: var(--display); font-weight: 500; color: var(--ink); }
+.rc-ask div { display: flex; gap: 8px; }
+.rc-ask button { flex: 1; height: 34px; border: 1px solid var(--line-2); border-radius: 17px; color: var(--ink); transition: background-color .3s, color .3s, border-color .3s; }
+.rc-ask button:hover { border-color: var(--ink); }
+.rc-ask[data-ans="1"] [data-a="1"] { background: #E3A21A; border-color: #E3A21A; color: #14161B; }
+.rc-ask[data-ans="0"] [data-a="0"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.rc-ask output { display: block; margin-top: 8px; font-size: .8125rem; color: var(--muted); min-height: 1.4em; }
+.rc-count { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); color: var(--muted); font-size: .8125rem; }
+.rc-count b { font: 300 2rem/1 var(--display); color: var(--ink); margin: 0 6px; font-variant-numeric: tabular-nums; }
+.rc-count small { display: block; margin-top: 6px; }
+.rc-foot { margin: 8px 0 0; font-size: .8125rem; color: var(--muted); }
+
+@media (max-width: 760px) {
+  .hero-inner { padding-top: 52vh; }
+  .rc-ask { position: relative; right: auto; top: auto; width: auto; margin: 0 var(--gut) 16px; }
+}

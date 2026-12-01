@@ -1,0 +1,82 @@
+/* ==========================================================================
+   鲲鹏 · 样式
+   昼：高空的天青与金，草书标题；夜：北冥的墨蓝与月光
+   ========================================================================== */
+:root {
+  --bg: #DCE8F0; --bg-2: #CCDDE8; --panel: rgba(255,255,255,.72); --panel-solid: #F4F8FB;
+  --ink: #12202E; --text: #2B3B4A; --muted: #5A6B7A; --faint: #8797A5;
+  --line: rgba(18,32,46,.12); --line-2: rgba(18,32,46,.24);
+  --accent: #C8902E; --accent-ink: #fff;
+  --t1: #1F5FA8; --t2: #2E7D6B; --t3: #C8902E; --t4: #8E4A6B;
+  --display: "Noto Serif SC", "Songti SC", serif; --display-w: 700; --display-ls: .04em;
+  --r: 12px; --r-lg: 20px;
+  --bar-scrolled: rgba(220,232,240,.82);
+  --shadow: 0 30px 60px -32px rgba(18,32,46,.45);
+  color-scheme: light;
+}
+html[data-phase="night"] {
+  --bg: #06101F; --bg-2: #0A1830; --panel: rgba(14,30,52,.7); --panel-solid: #0C1C33;
+  --ink: #E6EEF7; --text: #AFC0D2; --muted: #6F849A; --faint: #4D6178;
+  --line: rgba(143,211,255,.12); --line-2: rgba(143,211,255,.24);
+  --accent: #8FD3FF; --accent-ink: #06101F;
+  --t1: #8FD3FF; --t2: #7FE0C2; --t3: #F2C66D; --t4: #E7A4C4;
+  --bar-scrolled: rgba(6,16,31,.82);
+  --shadow: 0 0 50px -14px rgba(143,211,255,.35);
+  color-scheme: dark;
+}
+html, body, .bar.scrolled, .card a, .feature, .d-main { transition: background-color 1.4s, color 1.4s, border-color 1.4s, box-shadow 1.4s; }
+body { background: linear-gradient(180deg, #CFE0EC 0%, #E8EEF2 60%, #F2EEE4 100%) fixed; }
+html[data-phase="night"] body { background: linear-gradient(180deg, #0B1E38 0%, #06101F 45%, #02070F 100%) fixed; }
+.brand-mark { color: var(--accent); }
+.card a, .feature, .d-main { background: var(--panel); border: 1px solid var(--line-2); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.btn-solid { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.btn-solid:hover { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+
+/* 封面昼夜切换 */
+.kp-n { opacity: 0; transition: opacity 1.4s; }
+.kp-d { transition: opacity 1.4s; }
+html[data-phase="night"] .kp-n { opacity: 1; }
+html[data-phase="night"] .kp-d { opacity: 0; }
+
+/* 顶栏开关：日轮沉下去，月亮升起来 */
+.kp-toggle { display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px 0 8px; border: 1px solid var(--line-2); border-radius: 18px; font-size: .8125rem; color: var(--ink); }
+.kp-toggle i { position: relative; width: 22px; height: 22px; border-radius: 50%; overflow: hidden; background: linear-gradient(#7FB1DE 0 55%, #3F6E99 55%); }
+.kp-toggle i::before { content: ""; position: absolute; left: 6px; top: 3px; width: 10px; height: 10px; border-radius: 50%; background: #FFE7A8; box-shadow: 0 0 6px #FFE7A8; transition: transform 1.2s var(--ease), background-color 1.2s; }
+html[data-phase="night"] .kp-toggle i { background: linear-gradient(#0B1E38 0 30%, #14345C 30%); }
+html[data-phase="night"] .kp-toggle i::before { background: #E8F1FF; box-shadow: 0 0 6px #E8F1FF; transform: translateY(-1px) scale(.8); }
+
+/* 首屏 */
+.hero { min-height: 100svh; margin-top: calc(var(--bar-h) * -1); padding-top: var(--bar-h); }
+.hero::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(90deg, rgba(222,226,222,.88) 0%, rgba(222,226,222,.72) 36%, rgba(222,226,222,0) 54%); transition: background 1.4s; }
+html[data-phase="night"] .hero::after { background: linear-gradient(90deg, rgba(6,16,31,.75) 0%, rgba(6,16,31,.4) 32%, transparent 52%); }
+.hero-fx canvas { cursor: pointer; }
+.hero-inner { pointer-events: none; }
+.hero-title { font-family: "Liu Jian Mao Cao", "Noto Serif SC", cursive; font-weight: 400; font-size: clamp(2.8rem, 5.6vw, 5.4rem); line-height: 1.14; max-width: 8.6em; letter-spacing: .02em; text-shadow: 0 2px 30px rgba(255,255,255,.5); }
+html[data-phase="night"] .hero-title { text-shadow: 0 2px 30px rgba(0,0,0,.6); }
+.hero-hint { left: var(--gut); right: auto; transform: none; width: auto; max-width: 32em; text-align: left; bottom: 28px; font-family: var(--display); font-weight: 500; font-size: 1rem; color: var(--ink); }
+.kp-read { position: absolute; z-index: 3; right: var(--gut); top: calc(var(--bar-h) + 24px); text-align: right; font-size: .75rem; color: var(--ink); text-shadow: 0 1px 8px rgba(255,255,255,.6); }
+html[data-phase="night"] .kp-read { text-shadow: 0 1px 8px rgba(0,0,0,.6); }
+.kp-read span { display: block; letter-spacing: .3em; opacity: .7; }
+.kp-read b { display: block; font: 700 2rem/1.2 var(--display); font-variant-numeric: tabular-nums; }
+.kp-read small { display: block; opacity: .7; }
+
+@media (max-width: 760px) {
+  .hero-inner { padding-top: 52vh; }
+  .hero::after { background: linear-gradient(0deg, rgba(220,232,240,.9) 0%, rgba(220,232,240,.5) 45%, transparent 65%); }
+  html[data-phase="night"] .hero::after { background: linear-gradient(0deg, rgba(6,16,31,.92) 0%, rgba(6,16,31,.55) 45%, transparent 65%); }
+  .kp-toggle { padding: 0 8px; } .kp-toggle span { display: none; }
+}
+
+/* 《逍遥游》原文：竖排，在画面右侧慢慢替换 */
+.kp-verse { position: absolute; z-index: 3; right: calc(var(--gut) - 10px); top: calc(var(--bar-h) + 110px); margin: 0; padding: 14px 10px; border-radius: 4px; background: rgba(233,229,216,.72); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); writing-mode: vertical-rl; font: 500 1.0625rem/2 "Noto Serif SC", serif; letter-spacing: .42em; color: #1A1816; text-shadow: 0 0 12px rgba(255,255,255,.7); opacity: 0; transition: opacity 1.2s; pointer-events: none; }
+.kp-verse.on { opacity: .85; }
+html[data-phase="night"] .kp-verse { color: #D6E6F5; text-shadow: 0 0 14px rgba(0,0,0,.8); background: rgba(4,12,22,.55); }
+.kp-verse::after { content: "逍遥游"; display: block; margin-top: 18px; padding: 6px 4px; border: 1.5px solid #B23A2B; color: #B23A2B; font-size: .75rem; letter-spacing: .1em; text-shadow: none; }
+@media (max-width: 760px) { .kp-verse { display: none; } }
+
+/* 三维场景：可以拖动 */
+.hero-fx .kp-gl { cursor: grab; touch-action: pan-y; }
+.hero-fx .kp-gl.dragging { cursor: grabbing; }
+.kp-hint { position: absolute; z-index: 3; left: 58%; bottom: 30px; margin: 0; font-size: .75rem; color: var(--muted); letter-spacing: .1em; pointer-events: none; }
+
+@media (max-width: 760px) { .kp-hint { display: none; } }

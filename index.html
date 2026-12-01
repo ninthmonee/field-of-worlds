@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>选择一个世界</title>
+  <meta name="description" content="同一份内容，十五种世界。" />
+  <meta name="theme-color" content="#0B0D10" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230B0D10'/%3E%3Crect x='5' y='6' width='4' height='20' rx='2' fill='%23E3B12C'/%3E%3Crect x='10.5' y='6' width='4' height='20' rx='2' fill='%23E5432D'/%3E%3Crect x='16' y='6' width='4' height='20' rx='2' fill='%23FFD27D'/%3E%3Crect x='21.5' y='6' width='4' height='20' rx='2' fill='%234DA3FF'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="hub.css" />
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1 class="site"></h1>
+      <p class="lede">同一份内容，许多种世界。选一个进去看看，之后在任何页面右下角都能随时切换。</p>
+    </div>
+    <div class="resume" hidden></div>
+  </header>
+
+  <main class="hub">
+    <p class="hub-label">风格</p>
+    <section class="slices" data-group="base" aria-label="风格"></section>
+    <p class="hub-label">哲学</p>
+    <section class="slices philo" data-group="philo" aria-label="哲学世界"></section>
+  </main>
+
+  <footer class="bottom">
+    <label class="auto"><input type="checkbox" id="auto" /> <span>下次打开直接进入上次使用的风格</span></label>
+    <p class="keys">按数字键直接进入　在各风格页面按 <kbd>Alt</kbd> + <kbd>S</kbd> 切换</p>
+  </footer>
+
+  <script src="content.js"></script>
+  <script src="shared/switcher.js"></script>
+  <script src="hub.js"></script>
+</body>
+</html>

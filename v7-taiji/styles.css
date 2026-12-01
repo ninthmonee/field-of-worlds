@@ -1,0 +1,99 @@
+/* ==========================================================================
+   太极 · 样式
+   水墨：灰调宣纸、焦墨、朱砂印；书法标题竖排
+   ========================================================================== */
+:root {
+  --bg: #ECEAE3; --bg-2: #E2DFD6; --panel: rgba(244,242,236,.82); --panel-solid: #F3F1EB;
+  --ink: #141414; --text: #2E2C28; --muted: #6E6A62; --faint: #A29D93;
+  --line: rgba(20,20,20,.12); --line-2: rgba(20,20,20,.24);
+  --accent: #B23A2B; --accent-ink: #F3F1EB;
+  --t1: #141414; --t2: #4F6F5A; --t3: #B23A2B; --t4: #3D5A80;
+  --display: "Ma Shan Zheng", "Noto Serif SC", "STKaiti", "KaiTi", serif; --display-w: 400; --display-ls: .04em;
+  --body: "Noto Serif SC", "Songti SC", serif;
+  --r: 2px; --r-lg: 3px;
+  --bar-scrolled: rgba(236,234,227,.86);
+  --shadow: 0 24px 50px -30px rgba(20,20,20,.5);
+  color-scheme: light;
+}
+body {
+  background-color: var(--bg);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .1 0 0 0 0 .08 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.sky { display: none; }
+.brand-mark { color: var(--ink); }
+.brand { font-size: 1.375rem; }
+.feature, .card a, .d-main, .about .prose { border-color: var(--line-2); box-shadow: 4px 4px 0 rgba(20,20,20,.06); }
+.chip, .btn, .search-trigger, .fx-toggle, .view-toggle { border-radius: 2px; }
+.btn-solid:hover { background: var(--accent); }
+.section-title, .page-title { font-size: clamp(2.4rem, 4.4vw, 3.4rem); }
+.prose blockquote { border-left-color: var(--accent); }
+.prose h2::before { content: "〇"; margin-right: 10px; font-size: .55em; vertical-align: .35em; color: var(--accent); }
+
+/* 首屏 */
+.hero { min-height: calc(100svh - var(--bar-h)); }
+.hero-inner { display: grid; grid-template-columns: minmax(0, 330px) 1fr auto; grid-template-rows: auto auto auto 1fr; column-gap: 24px; align-self: stretch; padding-top: 28px; padding-bottom: 90px; }
+.hero-title.tj-vertical { grid-column: 3; grid-row: 1 / span 4; writing-mode: vertical-rl; max-width: none; max-height: 82vh; font-size: clamp(3rem, 6vw, 5.6rem); line-height: 1.25; letter-spacing: .12em; align-self: start; text-shadow: 0 0 1px rgba(20,20,20,.3); }
+.hero-intro { grid-column: 1; grid-row: 2; align-self: end; margin-top: 30vh; font-size: 1rem; }
+.hero-actions { grid-column: 1; grid-row: 3; }
+.hero-types { grid-column: 1; grid-row: 4; align-self: start; flex-wrap: nowrap; }
+.hero-types .ht { min-width: 0; }
+.hero-hint { font-family: var(--body); color: var(--muted); letter-spacing: .08em; }
+.hero-hint::before { content: "问"; display: inline-grid; place-items: center; width: 24px; height: 24px; margin-right: 10px; background: var(--accent); color: var(--bg); font-family: var(--display); font-size: .9rem; border-radius: 2px; vertical-align: 1px; }
+.tj-ring { position: absolute; z-index: 2; color: var(--ink); pointer-events: none; }
+.tj-bagua { width: 100%; height: 100%; overflow: visible; animation: tj-spin 120s linear infinite; }
+@keyframes tj-spin { to { transform: rotate(-360deg); } }
+.tj-tri { pointer-events: auto; cursor: pointer; }
+.tj-tri.muted { opacity: .55; pointer-events: none; }
+.tj-tri rect { transition: fill .3s; }
+.tj-tri:hover rect, .tj-tri:focus-visible rect { fill: var(--accent); }
+.tj-name { font-family: var(--display); font-size: 13px; fill: var(--ink); }
+.tj-bin { font-family: "JetBrains Mono", monospace; font-size: 6.5px; fill: var(--muted); letter-spacing: .05em; }
+.tj-tri:hover .tj-name { fill: var(--accent); }
+.tj-brush { stroke-width: 2.4; stroke-dasharray: 560 70; opacity: .85; }
+
+/* 六十四卦 */
+.gua-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: clamp(24px, 4vw, 56px); align-items: start; }
+.gua-grid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; }
+.gua-cell { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 2px 8px; border: 1px solid var(--line); background: var(--panel); color: var(--faint); transition: opacity .3s, background-color .2s, color .2s, transform .2s; }
+.gua-cell svg { width: 22px; height: auto; }
+.gua-cell.has { color: var(--ink); border-color: var(--line-2); }
+.gua-cell.has::after { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 50% 40%, rgba(20,20,20,.08), transparent 70%); pointer-events: none; }
+.gua-cell .gn { font-size: .75rem; line-height: 1.2; }
+.gua-cell .gc { position: absolute; right: 3px; top: 2px; font-size: .625rem; color: var(--accent); font-weight: 600; }
+.gua-cell:hover { background: var(--ink); color: var(--bg); }
+.gua-cell.off { opacity: .14; }
+.gua-axis { margin: 14px 0 0; font-size: .875rem; color: var(--muted); }
+.gua-side { position: sticky; top: calc(var(--bar-h) + 24px); padding: 22px; border: 1px solid var(--line-2); background: var(--panel); }
+.gua-label { margin: 0 0 14px; font-size: .875rem; color: var(--muted); }
+.gua-yao { display: flex; flex-direction: column; gap: 6px; }
+.yao { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 12px; padding: 6px 8px; border: 1px solid transparent; text-align: left; }
+.yao:hover { border-color: var(--line-2); }
+.yl { position: relative; height: 10px; }
+.yao[data-s="1"] .yl { background: var(--ink); }
+.yao[data-s="0"] .yl { background: linear-gradient(90deg, var(--ink) 0 42%, transparent 42% 58%, var(--ink) 58%); }
+.yao[data-s="any"] .yl { background: repeating-linear-gradient(90deg, var(--line-2) 0 4px, transparent 4px 8px); }
+.yao small { font-size: .75rem; color: var(--muted); }
+.yao em { font-style: normal; width: 3.2em; font-size: .75rem; color: var(--accent); font-family: "JetBrains Mono", monospace; }
+.gua-readout { margin: 16px 0 10px; padding-top: 14px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 2px; }
+.gr-name { font-family: var(--display); font-weight: 400; font-size: 1.5rem; color: var(--ink); }
+.gr-bits { font-family: "JetBrains Mono", monospace; font-size: .8125rem; color: var(--muted); }
+.gua-list { list-style: none; margin: 0; padding: 0; }
+.gua-list a { display: flex; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.gua-list svg { flex: none; color: var(--c); }
+.gua-list b { display: block; font-weight: 600; font-size: .9375rem; color: var(--ink); line-height: 1.4; }
+.gua-list small { color: var(--faint); font-size: .75rem; }
+.gua-list a:hover b { color: var(--accent); }
+.gua-list .none, .gua-list .more { padding: 10px 0; font-size: .8125rem; color: var(--muted); }
+.gua-reset { margin-top: 12px; font-size: .8125rem; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
+.gua-badge { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; color: var(--c); }
+.gua-badge b { display: block; font-family: var(--display); font-weight: 400; font-size: 1.375rem; color: var(--ink); }
+.gua-badge small { font-family: "JetBrains Mono", monospace; font-size: .75rem; color: var(--muted); }
+
+@media (max-width: 960px) { .gua-wrap { grid-template-columns: 1fr; } .gua-side { position: relative; top: 0; } }
+@media (max-width: 760px) {
+  .hero-inner { display: block; padding-top: 380px; }
+  .hero-title.tj-vertical { writing-mode: horizontal-tb; font-size: 2.4rem; max-height: none; }
+  .hero-intro { margin-top: 16px; }
+  .gua-cell .gn { font-size: .625rem; }
+  .gua-cell svg { width: 16px; }
+}

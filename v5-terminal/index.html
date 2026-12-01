@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="green" data-fx="on">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>终端</title>
+  <meta name="description" content="项目、文章、视频与博客。" />
+  <meta name="theme-color" content="#020604" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23020604'/%3E%3Cpath d='M7 10l6 6-6 6' fill='none' stroke='%2333FF99' stroke-width='3'/%3E%3Crect x='15' y='20' width='10' height='3' fill='%2333FF99'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    try {
+      var t = localStorage.getItem("term-theme"); if (t) document.documentElement.dataset.theme = t;
+      var f = localStorage.getItem("term-fx"); if (f) document.documentElement.dataset.fx = f;
+    } catch (e) {}
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.dataset.fx = "off";
+  </script>
+  <script>
+    /* 风格切换转场：到达时先用目标风格的底色盖住，switcher.js 再把它收回 */
+    try { var swa = JSON.parse(sessionStorage.getItem("sw-arrive") || "null"); if (swa && Date.now() - swa.t < 8000 && /^#[0-9A-Fa-f]{6}$/.test(swa.bg)) { document.documentElement.classList.add("sw-arriving"); var sws = document.createElement("style"); sws.id = "sw-pre"; sws.textContent = "html.sw-arriving::after{content:'';position:fixed;inset:0;z-index:2147483646;background:" + swa.bg + "}"; document.head.appendChild(sws); } } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+
+  <!-- 背景层 -->
+  <canvas class="rain" aria-hidden="true"></canvas>
+  <div class="crt" aria-hidden="true"></div>
+
+  <!-- 开机 -->
+  <div class="boot" aria-hidden="true" hidden>
+    <pre class="boot-log"></pre>
+    <div class="boot-bar"><span></span></div>
+    <p class="boot-skip">按任意键跳过</p>
+    <div class="boot-granted">ACCESS GRANTED</div>
+  </div>
+
+  <!-- 固定 HUD -->
+  <div class="hud" aria-hidden="true">
+    <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+    <div class="hud-rail"><span class="hud-rail-fill"></span></div>
+    <div class="hud-bl"><span class="hud-clock">00:00:00</span><span class="hud-sector">SECTOR 00</span></div>
+    <div class="hud-br"><span class="hud-fps">-- FPS</span><span class="hud-pos">x=0000 y=0000</span></div>
+  </div>
+
+  <header class="bar">
+    <a class="logo" href="#top" data-sfx><span class="logo-br">[</span><span class="logo-name"></span><span class="logo-br">]</span></a>
+    <nav class="nav" aria-label="页面导航">
+      <a href="#about" data-sfx>关于</a>
+      <a href="#skills" data-sfx>能力</a>
+      <a href="#projects" data-sfx>项目</a>
+      <a href="#content" data-sfx>内容</a>
+      <a href="#terminal" data-sfx>终端</a>
+      <a href="#contact" data-sfx>联系</a>
+    </nav>
+    <div class="bar-tools">
+      <div class="themes" role="group" aria-label="荧光色">
+        <button type="button" data-set-theme="green" aria-label="绿色荧光" data-sfx></button>
+        <button type="button" data-set-theme="amber" aria-label="琥珀色荧光" data-sfx></button>
+        <button type="button" data-set-theme="cyan" aria-label="青色荧光" data-sfx></button>
+      </div>
+      <button class="tog" type="button" data-toggle="sfx" aria-pressed="false" data-sfx>音效</button>
+      <button class="tog" type="button" data-toggle="fx" aria-pressed="true" data-sfx>特效</button>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <!-- 首屏 -->
+    <section class="hero" id="top" aria-label="首页">
+      <canvas class="globe" aria-hidden="true"></canvas>
+      <div class="status" aria-hidden="true">
+        <p class="status-on"><i></i>SYSTEM ONLINE</p>
+        <pre class="status-log"></pre>
+      </div>
+      <div class="hero-core">
+        <h1 class="glitch hero-name"><span class="hn"></span></h1>
+        <p class="hero-handle"></p>
+        <p class="hero-role"></p>
+        <p class="hero-echo"><span class="prompt">$</span> echo <span class="echo-text"></span><span class="caret">█</span></p>
+        <div class="hero-actions">
+          <a class="btn btn-solid" href="#terminal" data-sfx>[ 进入终端 ]</a>
+          <a class="btn" href="#projects" data-sfx>[ 查看项目 ]</a>
+        </div>
+      </div>
+      <p class="hero-hint" aria-hidden="true">拖动球体旋转　·　向下滚动解密</p>
+    </section>
+
+    <!-- 关于 -->
+    <section class="sec" id="about" aria-labelledby="h-about">
+      <div class="win">
+        <div class="win-bar"><i></i><i></i><i></i><span class="win-title"></span></div>
+        <div class="win-body about">
+          <div class="id-card">
+            <div class="id-frame"><canvas class="identicon" width="220" height="220" aria-hidden="true"></canvas><span class="id-scan"></span></div>
+            <p class="id-name"></p>
+            <p class="id-role"></p>
+          </div>
+          <div class="about-main">
+            <h2 class="cmd" id="h-about" data-cmd="whoami"></h2>
+            <p class="whoami"></p>
+            <ul class="traits"></ul>
+            <div class="timeline"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 能力 -->
+    <section class="sec" id="skills" aria-labelledby="h-skills">
+      <p class="sec-path">Nº 02 / 能力矩阵</p>
+      <h2 class="cmd big" id="h-skills" data-cmd="cat skills.json"></h2>
+      <div class="skills">
+        <div class="radar-wrap"><svg class="radar" viewBox="-200 -200 400 400" role="img" aria-label="能力雷达图"></svg></div>
+        <ul class="bars"></ul>
+      </div>
+    </section>
+
+    <!-- 项目 -->
+    <section class="sec" id="projects" aria-labelledby="h-projects">
+      <p class="sec-path">Nº 03 / 项目</p>
+      <h2 class="cmd big" id="h-projects" data-cmd="ls ~/projects/"></h2>
+      <ol class="projects"></ol>
+    </section>
+
+    <!-- 内容 -->
+    <section class="sec" id="content" aria-labelledby="h-content">
+      <p class="sec-path">Nº 04 / 内容</p>
+      <h2 class="cmd big" id="h-content" data-cmd="tail -f content.log"></h2>
+      <div class="log-filters" role="group" aria-label="按类型筛选"></div>
+      <ol class="log"></ol>
+    </section>
+
+    <!-- 终端 -->
+    <section class="sec" id="terminal" aria-labelledby="h-term">
+      <p class="sec-path">Nº 05 / 终端</p>
+      <h2 class="cmd big" id="h-term" data-cmd="./shell --interactive"></h2>
+      <div class="win term">
+        <div class="win-bar"><i></i><i></i><i></i><span class="win-title term-title"></span></div>
+        <div class="term-body" tabindex="0" aria-label="交互式终端，点击后输入命令">
+          <div class="term-out" role="log" aria-live="polite"></div>
+          <form class="term-line" autocomplete="off">
+            <label class="term-ps1" for="term-input"></label>
+            <input id="term-input" class="term-input" spellcheck="false" autocapitalize="off" aria-label="输入命令" />
+          </form>
+        </div>
+      </div>
+      <p class="term-tip">试试 <button type="button" data-run="help">help</button> <button type="button" data-run="ls">ls</button> <button type="button" data-run="open accremind">open accremind</button> <button type="button" data-run="theme amber">theme amber</button> <button type="button" data-run="hack">hack</button> <button type="button" data-run="matrix">matrix</button></p>
+    </section>
+
+    <!-- 联系 -->
+    <section class="sec" id="contact" aria-labelledby="h-contact">
+      <p class="sec-path">Nº 06 / 联系</p>
+      <h2 class="cmd big" id="h-contact" data-cmd=""></h2>
+      <div class="contact">
+        <pre class="ping" aria-hidden="true"></pre>
+        <div>
+          <ul class="contact-list"></ul>
+          <blockquote class="quote"></blockquote>
+        </div>
+      </div>
+      <footer class="eof"><span class="eof-name"></span><span>&lt; EOF /&gt;</span></footer>
+    </section>
+  </main>
+
+  <!-- 阅读窗口 -->
+  <div class="reader" role="dialog" aria-modal="true" aria-labelledby="reader-title" hidden>
+    <div class="reader-scrim" data-close></div>
+    <div class="win reader-win">
+      <div class="win-bar"><i data-close></i><i></i><i></i><span class="win-title reader-cmd"></span><button class="reader-x" type="button" data-close aria-label="关闭">ESC</button></div>
+      <div class="reader-body"></div>
+    </div>
+  </div>
+
+  <div class="reticle" aria-hidden="true"><i></i><i></i><i></i><i></i><span class="reticle-xy"></span></div>
+  <div class="toast" role="status" aria-live="polite"></div>
+
+  <script src="../content.js"></script>
+  <script src="content.js"></script>
+  <script src="app.js"></script>
+  <script src="extras.js"></script>
+  <script src="../shared/switcher.js"></script>
+</body>
+</html>

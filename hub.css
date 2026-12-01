@@ -1,0 +1,96 @@
+/* ==========================================================================
+   风格总览（入口页）
+   ========================================================================== */
+:root {
+  --bg: #0B0D10;
+  --ink: #EEF1F5;
+  --muted: #8A93A3;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  display: flex; flex-direction: column; min-height: 100svh;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+kbd { font: 11px/1 "JetBrains Mono", ui-monospace, monospace; padding: 3px 6px; border: 1px solid rgba(255, 255, 255, .22); border-radius: 4px; color: var(--ink); }
+:focus-visible { outline: 2px solid #FFC629; outline-offset: 3px; }
+
+.top { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; padding: clamp(20px, 3.4vw, 40px) clamp(20px, 3.4vw, 40px) 22px; }
+.site { margin: 0; font-weight: 900; font-size: clamp(28px, 3.6vw, 44px); letter-spacing: .06em; line-height: 1.1; }
+.lede { margin: 10px 0 0; max-width: 34em; color: var(--muted); font-size: 15px; line-height: 1.7; }
+.resume { display: flex; align-items: center; gap: 12px; font-size: 13px; color: var(--muted); }
+.resume[hidden] { display: none; }
+.resume button { height: 38px; padding: 0 16px; border-radius: 19px; border: 0; background: var(--ink); color: var(--bg); font: inherit; font-weight: 700; cursor: pointer; }
+.resume button:hover { background: #fff; }
+
+/* 五个切片 */
+.hub { flex: 1; display: flex; flex-direction: column; gap: 8px; }
+.hub-label { margin: 6px clamp(20px, 3.4vw, 40px) 0; font-size: 12px; letter-spacing: .3em; color: var(--muted); }
+.slices { flex: 1.2; display: flex; gap: 8px; padding: 0 clamp(20px, 3.4vw, 40px); min-height: 300px; }
+.slices.philo { flex: 1; min-height: 260px; }
+.slice {
+  --a: #fff;
+  position: relative; flex: 1 1 0; min-width: 0;
+  border-radius: 16px; overflow: hidden; isolation: isolate;
+  transition: flex-grow .7s var(--ease), filter .4s var(--ease);
+}
+.slice:hover, .slice:focus-visible { flex-grow: 2.8; }
+.slices:hover .slice:not(:hover) { filter: saturate(.7) brightness(.8); }
+.slice-art { position: absolute; inset: 0; z-index: -2; }
+.slice-art svg { width: 100%; height: 100%; display: block; transition: transform 1.2s var(--ease); }
+.slice:hover .slice-art svg { transform: scale(1.06); }
+.slice::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, transparent 35%, rgba(0, 0, 0, .72) 100%); }
+.slice.light::after { background: linear-gradient(180deg, transparent 40%, rgba(255, 255, 255, .92) 100%); }
+.slice-body { position: absolute; left: 0; right: 0; bottom: 0; padding: clamp(16px, 2vw, 26px); color: var(--fg, #fff); }
+.slice-num { font: 700 12px/1 "JetBrains Mono", ui-monospace, monospace; opacity: .7; }
+.slice-en { display: block; margin-top: 10px; font: 700 11px/1 "JetBrains Mono", ui-monospace, monospace; letter-spacing: .4em; color: var(--a); }
+.slice-name { display: block; margin-top: 10px; font-size: clamp(30px, 3.2vw, 46px); line-height: 1; white-space: nowrap; }
+.slice-desc { display: block; max-width: 22em; margin-top: 12px; font-size: 14px; line-height: 1.7; opacity: 0; max-height: 0; overflow: hidden; transition: opacity .4s var(--ease), max-height .6s var(--ease); }
+.slice-go { display: inline-flex; align-items: center; margin-top: 16px; height: 38px; padding: 0 16px; border-radius: 19px; background: var(--a); color: var(--btn, #0B0D10); font-size: 13px; font-weight: 700; opacity: 0; transform: translateY(8px); transition: opacity .35s var(--ease), transform .35s var(--ease); }
+.slice:hover .slice-desc, .slice:focus-visible .slice-desc { opacity: .9; max-height: 6em; }
+.slice:hover .slice-go, .slice:focus-visible .slice-go { opacity: 1; transform: none; transition-delay: .12s; }
+.slice-last { position: absolute; top: 14px; left: 14px; padding: 4px 10px; border-radius: 12px; background: rgba(0, 0, 0, .55); color: #fff; font-size: 11px; backdrop-filter: blur(6px); }
+.slice.light .slice-last { background: rgba(255, 255, 255, .8); color: #10182B; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .slice { animation: rise .9s var(--ease) both; }
+  .slice:nth-child(2) { animation-delay: .07s; }
+  .slice:nth-child(3) { animation-delay: .14s; }
+  .slice:nth-child(4) { animation-delay: .21s; }
+  .slice:nth-child(5) { animation-delay: .28s; }
+  @keyframes rise { from { opacity: 0; transform: translateY(40px); } }
+}
+
+.bottom { display: flex; justify-content: space-between; align-items: center; gap: 12px 24px; flex-wrap: wrap; padding: 18px clamp(20px, 3.4vw, 40px) 24px; font-size: 13px; color: var(--muted); }
+.auto { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+.auto input { width: 16px; height: 16px; accent-color: #FFC629; }
+.keys { margin: 0; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+
+@media (max-width: 860px) {
+  .slices { flex-direction: column; min-height: 0; }
+  .slice { flex: none; height: 168px; }
+  .slice:hover, .slice:focus-visible { flex-grow: 0; }
+  .slice-desc { opacity: .9; max-height: none; margin-top: 6px; font-size: 13px; }
+  .slice-name { font-size: 32px; }
+  .slice-go { display: none; }
+  .slices:hover .slice:not(:hover) { filter: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
+/* 哲学一排有七个世界，名字小一号 */
+.slices.philo { flex-wrap: wrap; }
+.slices.philo .slice { flex: 1 1 calc(20% - 8px); min-height: 200px; }
+.slices.philo .slice-name { font-size: clamp(1.25rem, 2.1vw, 2.1rem); white-space: nowrap; }
+.slices.philo .slice-en { letter-spacing: .3em; }
+/* 世界多了：风格一排矮一点，哲学排成两行，页面可以往下滚 */
+html, body { height: auto; }
+.slices[data-group="base"] { flex: none; height: min(34vh, 320px); min-height: 220px; }
+.slices.philo { flex: none; }
+.slices.philo .slice { height: 190px; min-height: 0; }
+.hub { padding-bottom: 12px; }
