@@ -1,5 +1,5 @@
 /* ==========================================================================
-   风格切换器（五种风格 + 入口页共用）
+   风格切换器（十五种风格 + 入口页共用）
    · 每个风格右下角一个"切换风格"按钮，Alt+S 也能打开
    · 切换时保持正在看的内容（文章、列表、关于页）
    · 目标风格的底色从点击处铺满屏幕，到达后再收回
@@ -25,7 +25,7 @@
     { id: "infinity", group: "philo", folder: "v15-infinity", name: "无限符号", en: "INFINITY", desc: "黑板上的粉笔 ∞，列表页是住满了也能再住人的无穷旅馆。", bg: "#1E2B26", fg: "#F1EFE6", accent: "#F2E394", font: '"Long Cang", "Noto Serif SC", cursive', weight: 400 },
     { id: "terminal", folder: "v5-terminal", name: "终端", en: "TERMINAL", desc: "开机自检、3D 网络球、能玩贪吃蛇的终端和三种荧光色。", bg: "#020604", fg: "#33FF99", accent: "#33FF99", font: '"JetBrains Mono", "Noto Sans SC", monospace', weight: 800 },
   ];
-  // 先放五种风格，再放哲学世界
+  // 先放前五种风格，再放哲学世界
   STYLES.sort((a, b) => (a.group === "philo") - (b.group === "philo"));
   const BY_ID = Object.fromEntries(STYLES.map((s) => [s.id, s]));
   const CUR = window.STYLE_ID || "hub";
