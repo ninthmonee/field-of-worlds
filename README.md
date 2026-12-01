@@ -2,6 +2,8 @@
 
 同一份内容，十五种世界。
 
+线上主页：<https://ninthmonee.github.io/field-of-worlds/>
+
 双击 `index.html` 打开风格总览，选一个世界进入。进入后，任何页面右下角都有“切换风格”按钮（也可以按 Alt + S），切换时会停在你正在看的那篇内容。
 
 ## 目录结构
@@ -73,4 +75,4 @@
 
 ## 上线
 
-整个 `blog` 文件夹就是网站，拖到 Netlify Drop、Vercel 或 GitHub Pages 即可。
+仓库根目录就是完整网站。当前通过 GitHub Pages 自动发布，也可以部署到 Netlify 或 Vercel。

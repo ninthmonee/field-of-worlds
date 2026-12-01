@@ -1,5 +1,5 @@
 /* ==========================================================================
-   田野 · 程序
+   麦田 · 程序
    不需要改动这个文件。内容请编辑 content.js。
    ========================================================================== */
 (function () {
@@ -185,7 +185,7 @@
   const plain = (md) => String(md || "").replace(/```[\s\S]*?```/g, " ").replace(/[#>*`|\[\]()!-]/g, " ").replace(/\s+/g, " ");
 
   /* ==========================================================================
-     田野：首屏的麦田
+     麦田：首屏的麦田
      ========================================================================== */
   class Field {
     constructor(canvas, host) {
@@ -770,7 +770,7 @@
     document.documentElement.dataset.theme = next;
     store.set("field-theme", next);
     $('meta[name="theme-color"]').setAttribute("content", next === "night" ? "#121D17" : "#EEF1EA");
-    toast(next === "night" ? "夜晚的田野" : "白天的田野");
+    toast(next === "night" ? "夜晚的麦田" : "白天的麦田");
     if (field) requestAnimationFrame(() => field.readColors());
   });
 

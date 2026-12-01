@@ -718,7 +718,7 @@
     } else if (ID === "metro") {
       const S = stage("transparent");
       S.el.insertAdjacentHTML("beforeend", `<div class="kit-door l"></div><div class="kit-door r"></div><div class="kit-led"><small>开往</small><span class="led-t"></span></div>${label}`);
-      const t = $(".led-t", S.el), target = `${NAME}　作品集`, pool = "0123456789ABCDEFGHJKLMNPRSTUVWXYZ田野项目文章视频";
+      const t = $(".led-t", S.el), target = `${NAME}　作品集`, pool = "0123456789ABCDEFGHJKLMNPRSTUVWXYZCARLOS麦田项目文章视频";
       for (let k = 0; k <= 14 && !skip; k++) {
         t.textContent = [...target].map((ch, i) => (k > i * 1.3 + 3 ? ch : pick(pool))).join("");
         A.play("flap"); await sleep(65);
